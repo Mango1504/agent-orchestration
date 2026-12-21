@@ -1,0 +1,4 @@
+# Compose-stack extras: Redis + Celery queue, PostgreSQL store.
+celery[redis]>=5.4
+redis>=5.0
+psycopg[binary]>=3.2

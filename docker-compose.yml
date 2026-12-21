@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    ports: ["8002:8002"]
+    environment:
+      QUEUE_BACKEND: celery
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql://orchestrator:orchestrator@postgres:5432/orchestrator
+    depends_on: [redis, postgres]
+  worker:
+    build: .
+    command: ["celery", "-A", "app.celery_app.celery_app", "worker", "--loglevel=info"]
+    environment:
+      QUEUE_BACKEND: celery
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql://orchestrator:orchestrator@postgres:5432/orchestrator
+    depends_on: [redis, postgres]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: orchestrator
+      POSTGRES_PASSWORD: orchestrator
+      POSTGRES_DB: orchestrator
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata:

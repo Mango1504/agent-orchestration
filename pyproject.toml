@@ -1,0 +1,9 @@
+[project]
+name = "agent-orchestration"
+version = "1.0.0"
+description = "Multi-agent orchestration: supervisor delegation, tool guardrails, persistent memory, human-in-the-loop escalation"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
